@@ -161,7 +161,7 @@ class GameView extends View {
                 y += vy * dt / 4;
                 if (x < 6 && vx < 0 || x > width - 6 && vx > 0) vx = -vx;
                 for (Planet p : planets) {
-                    if (p == home) continue;
+                    if (p.y >= home.y) continue; // only planets further up count
                     float dx = x - p.x, dy = y - p.y;
                     if (p.star && dx * dx + dy * dy < (p.ring + 14) * (p.ring + 14)) {
                         p.star = false;
